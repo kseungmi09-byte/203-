@@ -11,14 +11,12 @@
       --bg-paper: #f6efe2;
       --panel-wood: #5b3822;
       --panel-wood-dark: #3f2516;
-      --accent-gold: #f5b82e;
       --ink-main: #231a14;
     }
     html.dark {
       --bg-paper: #171412;
       --panel-wood: #2a1d15;
       --panel-wood-dark: #1a120d;
-      --accent-gold: #e0a82e;
       --ink-main: #f3ece1;
     }
     body {
@@ -51,7 +49,6 @@
   </style>
 </head>
 <body class="min-h-screen flex flex-col">
-  <!-- 상단 상태바 -->
   <header class="sticky top-0 z-30 bg-[#1e1712]/95 text-[#f6efe2] backdrop-blur border-b border-amber-500/20">
     <div class="max-w-6xl mx-auto px-4 h-12 flex items-center justify-between gap-3 text-sm">
       <div class="flex items-center gap-2 min-w-0">
@@ -60,19 +57,14 @@
       </div>
       <div class="flex items-center gap-2 shrink-0">
         <span id="user-badge" class="hidden text-xs px-2.5 py-1 rounded-full bg-amber-500/20 text-amber-200"></span>
-        <button id="btn-open-auth" class="px-3 py-1 rounded-lg bg-amber-400 text-[#231a14] font-semibold hover:bg-amber-300">
-          로그인
-        </button>
-        <button id="btn-logout" class="hidden px-3 py-1 rounded-lg border border-amber-300/40 text-amber-100 hover:bg-white/10">
-          로그아웃
-        </button>
+        <button id="btn-open-auth" class="px-3 py-1 rounded-lg bg-amber-400 text-[#231a14] font-semibold hover:bg-amber-300">로그인</button>
+        <button id="btn-logout" class="hidden px-3 py-1 rounded-lg border border-amber-300/40 text-amber-100 hover:bg-white/10">로그아웃</button>
       </div>
     </div>
   </header>
 
   <div class="awning"></div>
 
-  <!-- 메인 헤더 -->
   <main class="flex-1 max-w-6xl w-full mx-auto px-4 py-6 space-y-6">
     <section class="wood-panel rounded-2xl p-6 text-[#f6efe2] shadow-xl border border-amber-900/60 space-y-5">
       <div class="flex flex-wrap items-center justify-between gap-4">
@@ -84,9 +76,7 @@
           </div>
           <div>
             <div class="flex flex-wrap items-center gap-2">
-              <span class="px-2.5 py-0.5 rounded-md bg-amber-400 text-[#231a14] text-xs font-bold">
-                203 학급게시판 · 신문꽂이
-              </span>
+              <span class="px-2.5 py-0.5 rounded-md bg-amber-400 text-[#231a14] text-xs font-bold">203 학급게시판 · 신문꽂이</span>
               <span id="today-label" class="text-xs text-amber-200/90"></span>
             </div>
             <h1 class="text-2xl sm:text-3xl font-black tracking-tight mt-1">203 학급신문 가판대</h1>
@@ -94,16 +84,11 @@
         </div>
 
         <div class="flex items-center gap-2">
-          <button id="btn-theme" class="px-3.5 py-2 rounded-xl bg-black/30 hover:bg-black/45 border border-amber-200/20 text-sm font-medium">
-            다크 모드
-          </button>
-          <button id="btn-open-write" class="px-4 py-2 rounded-xl bg-amber-400 hover:bg-amber-300 text-[#231a14] font-bold text-sm shadow">
-            + 신문 작성하기
-          </button>
+          <button id="btn-theme" class="px-3.5 py-2 rounded-xl bg-black/30 hover:bg-black/45 border border-amber-200/20 text-sm font-medium">다크 모드</button>
+          <button id="btn-open-write" class="px-4 py-2 rounded-xl bg-amber-400 hover:bg-amber-300 text-[#231a14] font-bold text-sm shadow">+ 신문 작성하기</button>
         </div>
       </div>
 
-      <!-- 카테고리 필터 & 검색 -->
       <div class="flex flex-wrap items-center justify-between gap-3 pt-2 border-t border-amber-200/15">
         <div id="category-tabs" class="flex flex-wrap gap-2">
           <button data-cat="전체" class="cat-btn px-3.5 py-1.5 rounded-xl text-sm font-bold bg-[#f6efe2] text-[#231a14]">전체</button>
@@ -112,16 +97,10 @@
           <button data-cat="문화/칼럼" class="cat-btn px-3.5 py-1.5 rounded-xl text-sm font-semibold bg-black/25 hover:bg-black/40">문화/칼럼</button>
           <button data-cat="공지사항" class="cat-btn px-3.5 py-1.5 rounded-xl text-sm font-semibold bg-black/25 hover:bg-black/40">공지사항</button>
         </div>
-        <input
-          id="search-input"
-          type="search"
-          placeholder="제목, 호수, 작성자 검색..."
-          class="w-full sm:w-64 px-3.5 py-2 rounded-xl bg-black/30 border border-amber-200/25 text-sm placeholder:text-amber-100/50 focus:outline-none focus:border-amber-400"
-        />
+        <input id="search-input" type="search" placeholder="제목, 호수, 작성자 검색..." class="w-full sm:w-64 px-3.5 py-2 rounded-xl bg-black/30 border border-amber-200/25 text-sm placeholder:text-amber-100/50 focus:outline-none focus:border-amber-400" />
       </div>
     </section>
 
-    <!-- 가판대 영역 -->
     <section class="wood-panel rounded-2xl p-5 sm:p-6 text-[#f6efe2] shadow-xl border border-amber-900/60 space-y-4">
       <div class="flex items-center justify-between gap-2 text-sm">
         <div class="flex items-center gap-2">
@@ -130,23 +109,15 @@
         </div>
         <span id="rack-count" class="font-semibold text-amber-200">진열된 신문 0부</span>
       </div>
-
       <div id="rack-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 min-h-[220px]"></div>
     </section>
   </main>
 
-  <!-- 우측 하단 빠른 작성 버튼 -->
-  <button
-    id="fab-write"
-    title="신문 작성하기"
-    class="fixed bottom-6 right-6 z-20 w-14 h-14 rounded-full bg-amber-400 hover:bg-amber-300 text-[#231a14] text-3xl font-bold shadow-2xl flex items-center justify-center"
-  >
-    +
-  </button>
+  <button id="fab-write" title="신문 작성하기" class="fixed bottom-6 right-6 z-20 w-14 h-14 rounded-full bg-amber-400 hover:bg-amber-300 text-[#231a14] text-3xl font-bold shadow-2xl flex items-center justify-center">+</button>
 
   <!-- 작성 모달 -->
   <div id="write-modal" class="hidden fixed inset-0 z-40 bg-black/60 p-4 flex items-center justify-center">
-    <div class="bg-[#fffaf0] text-[#231a14] w-full max-w-lg rounded-2xl p-6 shadow-2xl space-y-4">
+    <div class="bg-[#fffaf0] text-[#231a14] w-full max-w-lg rounded-2xl p-6 shadow-2xl space-y-4 max-h-[92vh] overflow-y-auto">
       <div class="flex items-center justify-between">
         <h2 class="text-xl font-black">새 신문 꽂기</h2>
         <button id="btn-close-write" class="text-stone-500 hover:text-stone-900 text-xl font-bold">✕</button>
@@ -177,11 +148,21 @@
         </div>
         <div>
           <label class="block text-xs font-bold mb-1">내용</label>
-          <textarea id="input-content" rows="5" required placeholder="기사 내용을 입력하세요" class="w-full px-3 py-2 rounded-lg border border-stone-300 bg-white"></textarea>
+          <textarea id="input-content" rows="4" required placeholder="기사 내용을 입력하세요" class="w-full px-3 py-2 rounded-lg border border-stone-300 bg-white"></textarea>
+        </div>
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+          <div>
+            <label class="block text-xs font-bold mb-1">이미지 첨부 (선택)</label>
+            <input id="input-image" type="file" accept="image/*" class="w-full text-xs file:mr-2 file:py-1.5 file:px-2.5 file:rounded-lg file:border-0 file:bg-amber-100 file:text-amber-900 file:font-semibold" />
+          </div>
+          <div>
+            <label class="block text-xs font-bold mb-1">PDF 원본 첨부 (선택)</label>
+            <input id="input-pdf" type="file" accept="application/pdf,.pdf" class="w-full text-xs file:mr-2 file:py-1.5 file:px-2.5 file:rounded-lg file:border-0 file:bg-amber-100 file:text-amber-900 file:font-semibold" />
+          </div>
         </div>
         <div class="flex justify-end gap-2 pt-2">
           <button type="button" id="btn-cancel-write" class="px-4 py-2 rounded-lg border border-stone-300">취소</button>
-          <button type="submit" class="px-4 py-2 rounded-lg bg-amber-400 hover:bg-amber-300 font-bold">게시하기</button>
+          <button type="submit" id="btn-submit-write" class="px-4 py-2 rounded-lg bg-amber-400 hover:bg-amber-300 font-bold">게시하기</button>
         </div>
       </form>
     </div>
@@ -189,7 +170,7 @@
 
   <!-- 읽기 모달 -->
   <div id="read-modal" class="hidden fixed inset-0 z-40 bg-black/60 p-4 flex items-center justify-center">
-    <div class="bg-[#fffaf0] text-[#231a14] w-full max-w-2xl rounded-2xl p-6 shadow-2xl space-y-4 max-h-[90vh] overflow-y-auto">
+    <div class="bg-[#fffaf0] text-[#231a14] w-full max-w-3xl rounded-2xl p-6 shadow-2xl space-y-4 max-h-[92vh] overflow-y-auto">
       <div class="flex items-start justify-between gap-3">
         <div>
           <div id="read-meta" class="text-xs font-bold text-amber-700"></div>
@@ -198,13 +179,25 @@
         </div>
         <button id="btn-close-read" class="text-stone-500 hover:text-stone-900 text-xl font-bold">✕</button>
       </div>
+
+      <!-- 첨부 뷰어 (이미지 / PDF) -->
+      <div id="read-media" class="hidden space-y-3 border border-stone-200 rounded-xl p-3 bg-white">
+        <div class="flex flex-wrap items-center justify-between gap-2 text-xs text-stone-600">
+          <span id="read-file-name" class="font-bold truncate"></span>
+          <a id="read-file-link" href="#" target="_blank" rel="noopener noreferrer" class="underline font-semibold text-amber-800 shrink-0">새 창에서 열기</a>
+        </div>
+        <img id="read-image" class="hidden w-full max-h-[460px] object-contain rounded-lg bg-stone-50" alt="첨부 이미지" />
+        <iframe id="read-pdf" class="hidden w-full h-[520px] rounded-lg border border-stone-200 bg-stone-50" title="PDF 미리보기"></iframe>
+        <p id="read-media-note" class="hidden text-xs text-amber-800 bg-amber-50 px-3 py-2 rounded-lg"></p>
+      </div>
+
       <p id="read-content" class="whitespace-pre-wrap leading-relaxed text-stone-800 border-y border-stone-200 py-4"></p>
+
       <div class="flex items-center justify-between">
-        <button id="btn-like" class="px-3.5 py-1.5 rounded-lg bg-rose-100 text-rose-700 font-bold text-sm">
-          ♥ 좋아요 <span id="read-likes">0</span>
-        </button>
+        <button id="btn-like" class="px-3.5 py-1.5 rounded-lg bg-rose-100 text-rose-700 font-bold text-sm">♥ 좋아요 <span id="read-likes">0</span></button>
         <span class="text-xs text-stone-500">조회 <span id="read-views">0</span></span>
       </div>
+
       <div class="space-y-2">
         <h3 class="text-sm font-bold">댓글</h3>
         <div id="read-comments" class="space-y-1.5 text-sm"></div>
@@ -234,7 +227,8 @@
     const SUPABASE_URL = 'https://wpkpczqrldvhgwbfpafu.supabase.co';
     const SUPABASE_KEY = 'sb_publishable_kC-B114fpAMsg7roAnIjpA_H9h74Zdw';
     const TABLE_NAME = 'newspapers';
-    const LOCAL_KEY = 'board203_articles_v1';
+    const BUCKET_NAME = 'newspapers';
+    const LOCAL_KEY = 'board203_articles_v2';
     const USER_KEY = 'board203_user_v1';
     const AUTO_SYNC_INTERVAL_MS = 15000;
 
@@ -247,6 +241,10 @@
     let currentUser = '';
     let autoSyncTimerId = null;
     let isSyncing = false;
+
+    function isHttpUrl(url) {
+      return typeof url === 'string' && /^https?:\/\//i.test(url.trim());
+    }
 
     function setSyncStatus(state, text) {
       const dot = document.getElementById('sync-dot');
@@ -275,6 +273,9 @@
         title: row.title || '제목 없음',
         author: row.author || '익명',
         content: row.content || '',
+        imageUrl: isHttpUrl(row.image_url) ? row.image_url : '',
+        pdfUrl: isHttpUrl(row.pdf_url) ? row.pdf_url : '',
+        pdfName: row.pdf_name || '',
         views: Number(row.views) || 0,
         likes: Number(row.likes) || 0,
         comments: Array.isArray(row.comments) ? row.comments : [],
@@ -337,7 +338,7 @@
       const filtered = articles.filter((a) => {
         const matchCat = currentCategory === '전체' || a.category === currentCategory;
         const q = searchQuery.trim().toLowerCase();
-        const matchQ = !q || [a.title, a.issue, a.author, a.content].some((v) => String(v).toLowerCase().includes(q));
+        const matchQ = !q || [a.title, a.issue, a.author, a.content, a.pdfName].some((v) => String(v).toLowerCase().includes(q));
         return matchCat && matchQ;
       });
 
@@ -351,22 +352,26 @@
         return;
       }
 
-      grid.innerHTML = filtered.map((a) => `
-        <article data-id="${escapeHtml(a.id)}" class="news-card cursor-pointer rounded-xl bg-[#fffaf0] text-[#231a14] p-4 shadow-md border border-amber-900/20 flex flex-col justify-between gap-3">
-          <div class="space-y-2">
-            <div class="flex items-center justify-between text-xs font-bold text-amber-800">
-              <span>${escapeHtml(a.issue)} · ${escapeHtml(a.category)}</span>
-              <span>조회 ${a.views}</span>
+      grid.innerHTML = filtered.map((a) => {
+        const badge = a.pdfUrl ? 'PDF 첨부' : (a.imageUrl ? '이미지 첨부' : (a.pdfName ? '파일명만 있음' : ''));
+        return `
+          <article data-id="${escapeHtml(a.id)}" class="news-card cursor-pointer rounded-xl bg-[#fffaf0] text-[#231a14] p-4 shadow-md border border-amber-900/20 flex flex-col justify-between gap-3">
+            <div class="space-y-2">
+              <div class="flex items-center justify-between text-xs font-bold text-amber-800">
+                <span>${escapeHtml(a.issue)} · ${escapeHtml(a.category)}</span>
+                <span>조회 ${a.views}</span>
+              </div>
+              ${a.imageUrl ? `<img src="${escapeHtml(a.imageUrl)}" alt="" class="w-full h-36 object-cover rounded-lg border border-stone-200" />` : ''}
+              <h3 class="text-lg font-black leading-snug line-clamp-2">${escapeHtml(a.title)}</h3>
+              <p class="text-sm text-stone-600 line-clamp-3">${escapeHtml(a.content || a.pdfName || '')}</p>
             </div>
-            <h3 class="text-lg font-black leading-snug line-clamp-2">${escapeHtml(a.title)}</h3>
-            <p class="text-sm text-stone-600 line-clamp-3">${escapeHtml(a.content)}</p>
-          </div>
-          <div class="flex items-center justify-between text-xs text-stone-500 pt-2 border-t border-stone-200">
-            <span>${escapeHtml(a.author)}</span>
-            <span>♥ ${a.likes} · 댓글 ${a.comments.length}</span>
-          </div>
-        </article>
-      `).join('');
+            <div class="flex items-center justify-between text-xs text-stone-500 pt-2 border-t border-stone-200">
+              <span>${escapeHtml(a.author)}${badge ? ` · <strong class="text-amber-800">${escapeHtml(badge)}</strong>` : ''}</span>
+              <span>♥ ${a.likes} · 댓글 ${a.comments.length}</span>
+            </div>
+          </article>
+        `;
+      }).join('');
 
       grid.querySelectorAll('article[data-id]').forEach((card) => {
         card.addEventListener('click', () => openReadModal(card.dataset.id));
@@ -381,7 +386,6 @@
           .from(TABLE_NAME)
           .select('*')
           .order('id', { ascending: false });
-
         if (error) throw error;
         articles = (data || []).map(normalizeArticle);
         saveLocalState();
@@ -397,7 +401,7 @@
     }
 
     function buildPayload(article) {
-      return {
+      const payload = {
         issue: article.issue,
         category: article.category,
         title: article.title,
@@ -407,25 +411,64 @@
         likes: Number(article.likes) || 0,
         comments: Array.isArray(article.comments) ? article.comments : [],
       };
+      if (isHttpUrl(article.imageUrl)) payload.image_url = article.imageUrl;
+      if (isHttpUrl(article.pdfUrl)) payload.pdf_url = article.pdfUrl;
+      if (article.pdfName) payload.pdf_name = article.pdfName;
+      return payload;
+    }
+
+    async function uploadFileToStorage(file, folder) {
+      if (!file || !sb) return '';
+      const safeName = file.name.replace(/[^a-zA-Z0-9._-]/g, '_');
+      const path = `${folder}/${Date.now()}_${Math.random().toString(36).slice(2, 8)}_${safeName}`;
+      const { error } = await sb.storage.from(BUCKET_NAME).upload(path, file, {
+        cacheControl: '3600',
+        upsert: false,
+        contentType: file.type || undefined,
+      });
+      if (error) throw error;
+      const { data } = sb.storage.from(BUCKET_NAME).getPublicUrl(path);
+      return data?.publicUrl || '';
     }
 
     async function insertArticleToSupabase(draft) {
       if (!sb) return null;
-      const { data, error } = await sb
-        .from(TABLE_NAME)
-        .insert([buildPayload(draft)])
-        .select()
-        .single();
+      const payload = buildPayload(draft);
+      let { data, error } = await sb.from(TABLE_NAME).insert([payload]).select().single();
+
+      // 테이블에 image_url/pdf_url/pdf_name 컬럼이 아직 없으면 기본 컬럼만으로 재시도
+      if (error && /column|schema cache/i.test(error.message || '')) {
+        const fallback = {
+          issue: draft.issue,
+          category: draft.category,
+          title: draft.title,
+          author: draft.author,
+          content: draft.content,
+          views: Number(draft.views) || 0,
+          likes: Number(draft.likes) || 0,
+          comments: Array.isArray(draft.comments) ? draft.comments : [],
+        };
+        const retry = await sb.from(TABLE_NAME).insert([fallback]).select().single();
+        data = retry.data;
+        error = retry.error;
+      }
       if (error) throw error;
       return normalizeArticle(data);
     }
 
     async function patchArticleToSupabase(article) {
       if (!sb || article.id == null) return;
-      const { error } = await sb
-        .from(TABLE_NAME)
-        .update(buildPayload(article))
-        .eq('id', article.id);
+      const payload = buildPayload(article);
+      let { error } = await sb.from(TABLE_NAME).update(payload).eq('id', article.id);
+      if (error && /column|schema cache/i.test(error.message || '')) {
+        const fallback = {
+          views: Number(article.views) || 0,
+          likes: Number(article.likes) || 0,
+          comments: Array.isArray(article.comments) ? article.comments : [],
+        };
+        const retry = await sb.from(TABLE_NAME).update(fallback).eq('id', article.id);
+        error = retry.error;
+      }
       if (error) throw error;
     }
 
@@ -448,6 +491,66 @@
       }, AUTO_SYNC_INTERVAL_MS);
     }
 
+    function renderReadModalContent(article) {
+      document.getElementById('read-meta').textContent = `${article.issue} · ${article.category}`;
+      document.getElementById('read-title').textContent = article.title;
+      document.getElementById('read-author').textContent = `작성자: ${article.author}`;
+      document.getElementById('read-content').textContent = article.content;
+      document.getElementById('read-likes').textContent = article.likes;
+      document.getElementById('read-views').textContent = article.views;
+
+      const mediaBox = document.getElementById('read-media');
+      const fileNameEl = document.getElementById('read-file-name');
+      const fileLinkEl = document.getElementById('read-file-link');
+      const imgEl = document.getElementById('read-image');
+      const pdfEl = document.getElementById('read-pdf');
+      const noteEl = document.getElementById('read-media-note');
+
+      imgEl.classList.add('hidden');
+      imgEl.removeAttribute('src');
+      pdfEl.classList.add('hidden');
+      pdfEl.removeAttribute('src');
+      noteEl.classList.add('hidden');
+
+      const openUrl = article.pdfUrl || article.imageUrl || '';
+      const hasAnyMedia = Boolean(openUrl || article.pdfName);
+
+      if (hasAnyMedia) {
+        mediaBox.classList.remove('hidden');
+        fileNameEl.textContent = article.pdfName || (article.pdfUrl ? '첨부 PDF' : '첨부 이미지');
+        if (openUrl) {
+          fileLinkEl.href = openUrl;
+          fileLinkEl.classList.remove('hidden');
+        } else {
+          fileLinkEl.classList.add('hidden');
+        }
+
+        if (article.imageUrl) {
+          imgEl.src = article.imageUrl;
+          imgEl.classList.remove('hidden');
+        }
+        if (article.pdfUrl) {
+          pdfEl.src = article.pdfUrl;
+          pdfEl.classList.remove('hidden');
+        }
+        if (!openUrl && article.pdfName) {
+          noteEl.textContent = '파일명만 저장된 예전 글이라 원본 미리보기가 없습니다. 새 글 작성 시 PDF/이미지를 다시 첨부해 주세요.';
+          noteEl.classList.remove('hidden');
+        }
+      } else {
+        mediaBox.classList.add('hidden');
+      }
+
+      const list = document.getElementById('read-comments');
+      list.innerHTML = article.comments.length
+        ? article.comments.map((c) => `
+            <div class="rounded-lg bg-stone-100 px-3 py-2">
+              <span class="font-bold">${escapeHtml(c.author || '익명')}</span>: ${escapeHtml(c.text || '')}
+            </div>
+          `).join('')
+        : '<p class="text-stone-400">아직 댓글이 없습니다.</p>';
+    }
+
     function openReadModal(id) {
       const article = articles.find((a) => String(a.id) === String(id));
       if (!article) return;
@@ -460,24 +563,6 @@
 
       renderReadModalContent(article);
       document.getElementById('read-modal').classList.remove('hidden');
-    }
-
-    function renderReadModalContent(article) {
-      document.getElementById('read-meta').textContent = `${article.issue} · ${article.category}`;
-      document.getElementById('read-title').textContent = article.title;
-      document.getElementById('read-author').textContent = `작성자: ${article.author}`;
-      document.getElementById('read-content').textContent = article.content;
-      document.getElementById('read-likes').textContent = article.likes;
-      document.getElementById('read-views').textContent = article.views;
-
-      const list = document.getElementById('read-comments');
-      list.innerHTML = article.comments.length
-        ? article.comments.map((c) => `
-            <div class="rounded-lg bg-stone-100 px-3 py-2">
-              <span class="font-bold">${escapeHtml(c.author || '익명')}</span>: ${escapeHtml(c.text || '')}
-            </div>
-          `).join('')
-        : '<p class="text-stone-400">아직 댓글이 없습니다.</p>';
     }
 
     function setupEventListeners() {
@@ -514,34 +599,57 @@
 
       document.getElementById('write-form').addEventListener('submit', async (e) => {
         e.preventDefault();
-        const draft = {
-          issue: document.getElementById('input-issue').value.trim(),
-          category: document.getElementById('input-category').value,
-          title: document.getElementById('input-title').value.trim(),
-          author: document.getElementById('input-author').value.trim(),
-          content: document.getElementById('input-content').value.trim(),
-          views: 0,
-          likes: 0,
-          comments: [],
-        };
+        const btn = document.getElementById('btn-submit-write');
+        const imgFile = document.getElementById('input-image').files?.[0] || null;
+        const pdfFile = document.getElementById('input-pdf').files?.[0] || null;
+
+        btn.disabled = true;
+        btn.textContent = '업로드 중...';
+        setSyncStatus('wait', '파일/글 저장 중...');
 
         try {
-          setSyncStatus('wait', '저장 중...');
-          const saved = await insertArticleToSupabase(draft);
-          if (saved) {
-            articles.unshift(saved);
-          } else {
-            articles.unshift({ ...draft, id: Date.now() });
+          let imageUrl = '';
+          let pdfUrl = '';
+          let storageWarning = '';
+
+          if (imgFile) {
+            try { imageUrl = await uploadFileToStorage(imgFile, 'images'); }
+            catch (err) { console.error(err); storageWarning = '이미지 업로드 실패(Storage 버킷 확인 필요)'; }
           }
+          if (pdfFile) {
+            try { pdfUrl = await uploadFileToStorage(pdfFile, 'pdfs'); }
+            catch (err) { console.error(err); storageWarning = 'PDF 업로드 실패(Storage 버킷 확인 필요)'; }
+          }
+
+          const draft = {
+            issue: document.getElementById('input-issue').value.trim(),
+            category: document.getElementById('input-category').value,
+            title: document.getElementById('input-title').value.trim(),
+            author: document.getElementById('input-author').value.trim(),
+            content: document.getElementById('input-content').value.trim(),
+            imageUrl,
+            pdfUrl,
+            pdfName: pdfFile ? pdfFile.name : (imgFile ? imgFile.name : ''),
+            views: 0,
+            likes: 0,
+            comments: [],
+          };
+
+          const saved = await insertArticleToSupabase(draft);
+          articles.unshift(saved || { ...draft, id: Date.now() });
           saveLocalState();
           renderRack();
           e.target.reset();
           document.getElementById('write-modal').classList.add('hidden');
-          setSyncStatus('ok', 'Supabase 실시간 연동됨');
+          setSyncStatus(storageWarning ? 'err' : 'ok', storageWarning || 'Supabase 실시간 연동됨');
+          if (storageWarning) alert(storageWarning + '\n글은 저장됐어. Supabase Storage에 newspapers 버킷(Public)을 만들어 주면 파일도 같이 떠.');
         } catch (err) {
           console.error('insert error:', err);
           setSyncStatus('err', '저장 실패 (콘솔 확인)');
           alert('DB 저장에 실패했어. F12 → Console에서 에러 메시지를 확인해 줘.');
+        } finally {
+          btn.disabled = false;
+          btn.textContent = '게시하기';
         }
       });
 
