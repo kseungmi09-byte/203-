@@ -1171,6 +1171,39 @@
             populateSettingsForm();
             setupEventListeners();
             await syncFromSupabase();
+
+            // 자동 새로고침(폴링 + 탭 복귀 시 즉시 동기화)
+const AUTO_SYNC_INTERVAL_MS = 15000;
+let autoSyncTimerId = null;
+
+function startAutoSync() {
+    stopAutoSync();
+    autoSyncTimerId = setInterval(() => {
+        // 모달 입력 중이거나 파일 업로드 중에는 화면 덮어쓰기 방지
+        const writing = !document.getElementById('write-modal')?.classList.contains('hidden');
+        const authOpen = !document.getElementById('auth-modal')?.classList.contains('hidden');
+        if (document.visibilityState === 'visible' && !writing && !authOpen) {
+            syncFromSupabase();
+        }
+    }, AUTO_SYNC_INTERVAL_MS);
+}
+
+function stopAutoSync() {
+    if (autoSyncTimerId) {
+        clearInterval(autoSyncTimerId);
+        autoSyncTimerId = null;
+    }
+}
+
+document.addEventListener('visibilitychange', () => {
+    if (document.visibilityState === 'visible') {
+        syncFromSupabase();
+    }
+});
+window.addEventListener('focus', () => {
+    syncFromSupabase();
+});
+            
         });
 
         function setTodayLabel() {
